@@ -1,0 +1,178 @@
+
+
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "username": "abdoul23y",
+    "password": "test123",
+    "role": "admin"
+}
+
+### //to separate
+// refresh token
+POST http://localhost:3000/api/auth/refresh-token
+Content-Type: application/json
+
+{
+    //put the refresh token here
+    "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTIxZjZiYzQ0N2VjNWVhZWE2YzJkZDIiLCJ1c2VybmFtZSI6ImFiZG91bDIzeSIsImlhdCI6MTc2MzkyODAwNSwiZXhwIjoxNzY0NjE5MjA1fQ.O2uYt1dpoImdd2Mv8Pk5yPHR-Jgn-T5jFendT0h4xOU"
+}
+
+
+###
+
+###
+//get operation by date
+GET http://localhost:3000/api/operation?date=2025-11-23
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTIxZjZiYzQ0N2VjNWVhZWE2YzJkZDIiLCJ1c2VybmFtZSI6ImFiZG91bDIzeSIsImlhdCI6MTc2MzkyNjYwMSwiZXhwIjoxNzYzOTMwMjAxfQ.ad89eh7Tu0bYtZU0LTmoZZYNC0loKUVpdxn11U7zPRs
+
+###
+# create operation
+POST http://localhost:3000/api/operation
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTIxZjZiYzQ0N2VjNWVhZWE2YzJkZDIiLCJ1c2VybmFtZSI6ImFiZG91bDIzeSIsImlhdCI6MTc2MzkyODAwNSwiZXhwIjoxNzYzOTMxNjA1fQ.JtlvllkK7w5mvTxSRX6B-zLFAe4hnbDYuQtJXnW77LE
+Content-Type: application/json
+
+{
+    "code": "1234567899",
+    "tourName": "Tour Ankara",
+    "tourDate": "2025-11-23",
+    "startTime": "11:00:00",
+    "vehicleId": "692341bd4b15edf62337428e",
+    "driverId": "6921f4a68b9648969270daa4",
+    "guideId": "6921f4a68b9648969270daa4",
+    "totalPax": 2,
+    "route": [
+        { "lat": 40.7128, "lng": -74.0060 },
+        { "lat": 40.7580, "lng": -73.9855 }
+    ],
+    "pickupPoints": [
+        {
+            "lat": 40.7128,
+            "lng": -74.0060,
+            "address": "123 Main Street, New York, NY"
+        },
+        {
+            "lat": 40.7580,
+            "lng": -73.9855,
+            "address": "456 Broadway, New York, NY"
+        },
+        {
+            "lat": 40.7505,
+            "lng": -73.9934,
+            "address": "789 5th Avenue, New York, NY"
+        },
+        {
+            "lat": 40.7282,
+            "lng": -73.9942,
+            "address": "321 Greenwich Street, New York, NY"
+        },
+        {
+            "lat": 40.7614,
+            "lng": -73.9776,
+            "address": "654 Central Park West, New York, NY"
+        }
+    ],
+    "status": "planned"
+}
+
+###
+//get operation by date
+GET http://localhost:3000/api/operation?date=2025-11-23
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTIxZjZiYzQ0N2VjNWVhZWE2YzJkZDIiLCJ1c2VybmFtZSI6ImFiZG91bDIzeSIsImlhdCI6MTc2MzkyNjYwMSwiZXhwIjoxNzYzOTMwMjAxfQ.ad89eh7Tu0bYtZU0LTmoZZYNC0loKUVpdxn11U7zPRs
+Content-Type: application/json
+
+{
+    "date": "2025-11-23"
+    "status": "planned"
+}
+
+
+###
+//get operation by id
+GET http://localhost:3000/api/operation/6923fa977509e711c07d1b46
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTIzZmE5Njc1MDllNzExYzA3ZDFiM2EiLCJ1c2VybmFtZSI6ImFkbWluMSIsImlhdCI6MTc2Mzk2NzE0MSwiZXhwIjoxNzYzOTcwNzQxfQ.w_5coCwibJ6z4-H4qrKetBowSq0nuaCIkiZ5YLPiEUw
+
+###
+# get operation pax(passengers)
+GET http://localhost:3000/api/operation/69231d89bad1db9806f1bc44/pax
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTIxZjZiYzQ0N2VjNWVhZWE2YzJkZDIiLCJ1c2VybmFtZSI6ImFiZG91bDIzeSIsImlhdCI6MTc2MzkyNjYwMSwiZXhwIjoxNzYzOTMwMjAxfQ.ad89eh7Tu0bYtZU0LTmoZZYNC0loKUVpdxn11U7zPRs
+
+
+
+
+###
+# create pax(passengers)
+POST http://localhost:3000/api/pax
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTIxZjZiYzQ0N2VjNWVhZWE2YzJkZDIiLCJ1c2VybmFtZSI6ImFiZG91bDIzeSIsImlhdCI6MTc2MzkxODc4OCwiZXhwIjoxNzYzOTIyMzg4fQ.6sgMWiVoTVQX-9EhdjvSDDZ3bZ8sCSzw0SakjqYe4es
+Content-Type: application/json
+
+{
+    "name": "John Doe",
+    "phone": "1234567890",
+    "pickupPoint": {
+        "lat": 40.7128,
+        "lng": -74.0060,
+        "address": "123 Main Street, New York, NY"
+    },
+    "seatNo": 1,
+    "operationId": "6923426bbf64aafff894d456",
+    "status": "waiting",
+    "reservationId": "RES123456",
+    "notes": "Special dietary requirements",
+    "checkedInAt": null,
+    "checkinMethod": "manual",
+    "gps": {
+        "lat": 40.7128,
+        "lng": -74.0060
+    },
+    "photoUrl": "https://example.com/photo.jpg"
+}
+
+###
+//get pax by operation id
+GET http://localhost:3000/api/operation/6923426bbf64aafff894d456/pax
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTIxZjZiYzQ0N2VjNWVhZWE2YzJkZDIiLCJ1c2VybmFtZSI6ImFiZG91bDIzeSIsImlhdCI6MTc2MzkzMTQ1MiwiZXhwIjoxNzYzOTM1MDUyfQ.K9tJ75NP5jdhE2iezEoysge73XhtIL9QWzTHupRsG-E
+
+
+###
+#check in pax(passengers)
+POST http://localhost:3000/api/pax/6923426bbf64aafff894d456/check-in
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTIxZjZiYzQ0N2VjNWVhZWE2YzJkZDIiLCJ1c2VybmFtZSI6ImFiZG91bDIzeSIsImlhdCI6MTc2MzkyNjYwMSwiZXhwIjoxNzYzOTMwMjAxfQ.ad89eh7Tu0bYtZU0LTmoZZYNC0loKUVpdxn11U7zPRs
+Content-Type: application/json
+
+{
+    "method": "manual"
+}
+
+###
+//create vehicle
+POST http://localhost:3000/api/vehicle
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTIxZjZiYzQ0N2VjNWVhZWE2YzJkZDIiLCJ1c2VybmFtZSI6ImFiZG91bDIzeSIsImlhdCI6MTc2MzkzMjc4OCwiZXhwIjoxNzYzOTM2Mzg4fQ.h0bp1Fp-CXhZXOVGNGpnNUOMXU2Po0Nc0_EUj_sXZIc
+Content-Type: application/json
+
+{
+    "vehicleId": "1234567892",
+    "licensePlate": "1234567891",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2020,
+    "driverId": "6921f6bc447ec5eaea6c2dd2",
+    "lastKnownLat": 40.7128,
+    "lastKnownLng": -74.0060
+}
+
+###
+//get single list of vehicle
+GET http://localhost:3000/api/vehicle/692341bd4b15edf62337428e
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTIxZjZiYzQ0N2VjNWVhZWE2YzJkZDIiLCJ1c2VybmFtZSI6ImFiZG91bDIzeSIsImlhdCI6MTc2MzkzMTc3MiwiZXhwIjoxNzYzOTM1MzcyfQ.YhYJC9Wdy-F1grWud5garNlzFss-jOJBNzgecJ_Hyqs
+
+###
+# get vhicles list
+GET http://localhost:3000/api/vehicle
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTIxZjZiYzQ0N2VjNWVhZWE2YzJkZDIiLCJ1c2VybmFtZSI6ImFiZG91bDIzeSIsImlhdCI6MTc2MzkxMjA1MiwiZXhwIjoxNzYzOTE1NjUyfQ.z0rF4mORggdL2xbWhpQxL86ACKHYi0mSpffZHOtUSAY
+
+###
+# start operation
+PATCH http://localhost:3000/api/operation/6923426bbf64aafff894d456/start
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTIxZjZiYzQ0N2VjNWVhZWE2YzJkZDIiLCJ1c2VybmFtZSI6ImFiZG91bDIzeSIsImlhdCI6MTc2MzkyMDg2NCwiZXhwIjoxNzYzOTI0NDY0fQ.niydqBz9ATJMSJ3LfLUbRQMVyKQXtxK2Vaw3LgU9UEc
